@@ -46,21 +46,28 @@ void loop() {
 
   // Introduction of air to the PneuNets
   motor_1_on(220);
+  motor_2_on(220);
   valve_1_off();
+  valve_2_off();
+
 
   // Wait 2 seconds
   delay(2000);
 
   //Stop pump and hold pressure
   motor_1_off();
+  motor_2_off();
   valve_1_off();
+  valve_2_off();
 
   // Wait 1 seconds
   delay(1000);
 
   // Release the air
   motor_1_off();
+  motor_2_off();
   valve_1_on();
+  valve_2_on();
 
   // Wait 1 seconds
   delay(1000);
