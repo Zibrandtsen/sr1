@@ -48,16 +48,21 @@ void loop() {
   motor_1_on(220);
   valve_1_off();
 
+  // Wait 2 seconds
   delay(2000);
+
   //Stop pump and hold pressure
   motor_1_off();
   valve_1_off();
+
+  // Wait 1 seconds
   delay(1000);
 
   // Release the air
   motor_1_off();
   valve_1_on();
 
+  // Wait 1 seconds
   delay(1000);
 
 }
