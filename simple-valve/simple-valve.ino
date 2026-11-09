@@ -21,6 +21,12 @@ const int M4 = 7; ///<Valve 2 Direction
 
 // end of shield connection
 
+const int motorspeed = 220;
+const int inhale_time1 = 3000; //8000; // Time to push air into system
+const int inhale_time2 = 3500; //8000; // Time to push air into system
+const int release_time = 1500; // Time to relase air before next iteration
+
+
 
 void setup() {
   //Motor control shield  
@@ -42,26 +48,58 @@ void setup() {
 }
 
 void loop() {
-  int motorspeed=100;
+  return;
+  // test_both_motors();
+  
+  // test_one_motor();
+}
+
+void test_one_motor(){
+  int motorspeed = 220;
 
   // Introduction of air to the PneuNets
-  motor_1_on(220);
-  motor_2_on(220);
+  motor_1_on(motorspeed);
   valve_1_off();
+
+  delay(5000);
+
+  // Stop pump and hold pressure
+  motor_1_off();
+  valve_1_off();
+
+  // TODO: Wait for user input before continue
+  delay(1000);
+
+  // Release the air
+  motor_1_off();
+  valve_1_on();
+
+  delay(2000);
+
+}
+
+void test_both_motors(){
+  // int motorspeed=220;
+
+  // Introduction of air to the PneuNets
+  motor_1_on(motorspeed);
+  valve_1_off();
+  motor_2_on(motorspeed);
   valve_2_off();
 
+  delay(inhale_time1);
+
+  // Stop pump and hold pressure
+  motor_2_off();
+  valve_2_off();
+
+  delay(inhale_time2);
+
+  motor_1_off();
+  valve_1_off();
 
   // Wait 2 seconds
   delay(2000);
-
-  //Stop pump and hold pressure
-  motor_1_off();
-  motor_2_off();
-  valve_1_off();
-  valve_2_off();
-
-  // Wait 1 seconds
-  delay(1000);
 
   // Release the air
   motor_1_off();
@@ -70,7 +108,7 @@ void loop() {
   valve_2_on();
 
   // Wait 1 seconds
-  delay(1000);
+  delay(release_time);
 
 }
 
