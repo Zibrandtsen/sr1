@@ -22,8 +22,8 @@ const int M4 = 7; ///<Valve 2 Direction
 // end of shield connection
 
 const int motorspeed = 220;
-const int inhale_time1 = 3000; //8000; // Time to push air into system
-const int inhale_time2 = 3500; //8000; // Time to push air into system
+const int motor1_time_stop = 3800;//3500; //8000; // Time to push air into system
+const int motor2_time_stop = 2500;//3000; //8000; // Time to push air into system
 const int release_time = 1500; // Time to relase air before next iteration
 
 
@@ -48,8 +48,8 @@ void setup() {
 }
 
 void loop() {
-  return;
-  // test_both_motors();
+  // return;
+  test_both_motors();
   
   // test_one_motor();
 }
@@ -87,13 +87,13 @@ void test_both_motors(){
   motor_2_on(motorspeed);
   valve_2_off();
 
-  delay(inhale_time1);
+  delay(motor2_time_stop);
 
   // Stop pump and hold pressure
   motor_2_off();
   valve_2_off();
 
-  delay(inhale_time2);
+  delay(motor1_time_stop);
 
   motor_1_off();
   valve_1_off();
