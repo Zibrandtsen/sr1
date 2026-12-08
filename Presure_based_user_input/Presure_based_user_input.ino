@@ -20,7 +20,7 @@ const int M3 = 8;    // Pump 2 Direction
 
 // ---------------- Settings ----------------
 const int   motorspeed       = 210;     // Pump PWM (0-255)
-const float TARGET_PRESSURE  = 18;      // kPa - pressure to reach
+const float TARGET_PRESSURE  = 20.5;      // kPa - pressure to reach
 const float HYSTERESIS       = 1.0;     // kPa - how far pressure may drop while holding before pump restarts
 const float MAX_PRESSURE     = 40.0;    // kPa - safety limit, forces release if exceeded
 const unsigned long INFLATE_TIMEOUT = 15000; // ms - safety: give up if target is not reached
